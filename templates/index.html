@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Instagram Caption Generator</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffefba, #ffffff);
+            color: #333;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #ff4500;
+            text-shadow: 2px 2px 5px #9b2915;
+        }
+        form {
+            max-width: 600px;
+            margin: 25px auto;
+            background: #fff9e6;
+            border: 3px dashed #fd0054;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(253, 0, 84, 0.4);
+        }
+        label {
+            font-weight: bold;
+            color: #fd0054;
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+        textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #fd0054;
+            border-radius: 10px;
+            font-size: 1em;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            resize: vertical;
+        }
+        textarea::placeholder {
+            font-style: italic;
+            color: #fd0054;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            background: #fd0054;
+            color: white;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 0 8px #fd0054;
+        }
+        button:hover {
+            background-color: #b80039;
+            box-shadow: 0 0 15px #b80039;
+        }
+        .caption-output {
+            max-width: 600px;
+            margin: 30px auto;
+            background: #fff0f6;
+            border: 3px solid #fd0054;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1.3em;
+            font-style: italic;
+            color: #b80039;
+            box-shadow: 0 2px 20px rgba(253, 0, 84, 0.3);
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Instagram Caption Generator</h1>
+    <form method="POST" action="/">
+        <label for="description">What is your post about</label>
+        <textarea id="description" name="description" rows="3" placeholder="Describe your post" required></textarea>
+
+        <label for="mood">Select the mood for the caption</label>
+        <select id="mood" name="mood" required>
+            <option value="" disabled selected>Choose mood</option>
+            <option value="Funny">Funny</option>
+            <option value="Inspirational">Inspirational</option>
+            <option value="Romantic">Romantic</option>
+            <option value="Casual">Casual</option>
+            <option value="Sad">Sad</option>
+        </select>
+
+        <button type="submit">Generate Caption</button>
+    </form>
+
+    {% if caption %}
+    <div class="caption-output">
+        <h3>Generated Caption</h3>
+        <p>{{ caption }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
